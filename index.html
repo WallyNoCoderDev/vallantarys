@@ -5645,7 +5645,8 @@ function escMonta(foco){mcLugar();const L=$('escS'),lista=ESCO.modo==='lista';L.
   const A=$('escA');A.replaceChildren();$('escOk').disabled=!lista||!persEu();
   if(!lista){if(ESCO.modo==='nick')A.append(escBt(ESCO.id?'Salvar':'Criar',escFaz));}
   const f=foco&&$('esc').querySelector(foco);if(f)f.focus()}
-function escLista(foco){ESCO.modo='lista';ESCO.id=ESCO.del=0;escNota('');escPeds();escBonecos();escMonta(foco)}
+/* sem nenhum personagem não há o que escolher: vai direto para a criação, na vaga do meio */
+function escLista(foco){if(!PERS.l.length){escPeds();escNovo(1,ESCO.modo==='classe'?ESCO.cls:0);return}ESCO.modo='lista';ESCO.id=ESCO.del=0;escNota('');escPeds();escBonecos();escMonta(foco)}
 /* o boneco clicado acende por um instante */
 const escAcende=k=>{const s=ESCO.S.find(s=>s.k===k);if(s)s.fl=.35};
 function escEscolhe(id){escAcende(id);ESCO.del=0;persMuda(P=>{P.eu=id;if(P.aj===id)P.aj=0});nvTroca();escMonta('.vC[data-id="'+id+'"]')}
